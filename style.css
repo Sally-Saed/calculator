@@ -1,0 +1,157 @@
+/* ===== الألوان المعتمدة ===== */
+:root {
+  --navy:   #253C6D;   /* الخلفية الرئيسية */
+  --blue:   #30497D;   /* البطاقة وأزرار الوظائف */
+  --slate:  #455B8A;   /* أزرار الأرقام */
+  --orange: #F2842F;   /* لون التمييز */
+  --white:  #FFFFFF;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  min-height: 100vh;
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  background: var(--navy);
+  color: var(--white);
+  line-height: 1.6;
+}
+
+/* ===== الترويسة ===== */
+header {
+  background: var(--blue);
+  border-bottom: 4px solid var(--orange);
+  padding: 20px 24px;
+}
+header h1 { font-size: 1.5rem; color: var(--orange); }
+header p  { font-size: 0.95rem; opacity: 0.85; }
+
+main {
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 28px 16px 40px;
+}
+
+/* ===== الآلة الحاسبة ===== */
+.calculator {
+  background: var(--blue);
+  border: 1px solid var(--slate);
+  border-radius: 20px;
+  padding: 22px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+.calculator h2 {
+  text-align: center;
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  color: var(--orange);
+  margin-bottom: 16px;
+}
+
+/* ===== الشاشة ===== */
+.display {
+  direction: ltr;               /* الأرقام تُكتب من اليسار لليمين */
+  background: var(--navy);
+  border: 1px solid var(--slate);
+  border-radius: 14px;
+  padding: 12px 18px;
+  margin-bottom: 18px;
+  text-align: right;
+  min-height: 98px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+}
+.expression {
+  min-height: 1.4em;
+  font-size: 0.95rem;
+  color: var(--slate);
+  filter: brightness(1.6);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.result {
+  font-size: 2.6rem;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.result.small  { font-size: 1.8rem; }
+.result.error  { font-size: 1.1rem; color: var(--orange); }
+
+/* ===== الأزرار ===== */
+.keys {
+  direction: ltr;               /* ترتيب الأزرار كما في الحاسبات المعتادة */
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+button {
+  font-family: inherit;
+  font-size: 1.4rem;
+  font-weight: 600;
+  height: 62px;
+  border: 2px solid transparent;
+  border-radius: 14px;
+  cursor: pointer;
+  color: var(--white);
+  background: var(--slate);
+  transition: transform 0.1s, filter 0.15s;
+}
+button:hover   { filter: brightness(1.15); }
+button:active,
+button.pressed { transform: scale(0.93); }
+button:focus-visible { outline: 3px solid var(--white); outline-offset: 2px; }
+
+.func {                         /* C ⌫ % */
+  background: var(--navy);
+  color: var(--orange);
+  border-color: var(--slate);
+}
+.op {                           /* ÷ × − + */
+  background: transparent;
+  color: var(--orange);
+  border-color: var(--orange);
+}
+.op.active {                    /* العملية المختارة حالياً */
+  background: var(--orange);
+  color: var(--navy);
+}
+.equals {
+  background: var(--orange);
+  color: var(--navy);
+  grid-column: span 2;
+  font-size: 1.6rem;
+}
+.zero { grid-column: span 2; }
+
+/* ===== اختصارات لوحة المفاتيح ===== */
+.shortcuts {
+  margin-top: 24px;
+  background: var(--blue);
+  border: 1px solid var(--slate);
+  border-radius: 14px;
+  padding: 16px 18px;
+}
+.shortcuts h3 { font-size: 1rem; color: var(--orange); margin-bottom: 6px; }
+.shortcuts p  { font-size: 0.9rem; opacity: 0.9; }
+kbd {
+  direction: ltr;
+  unicode-bidi: embed;
+  display: inline-block;
+  font-family: Consolas, monospace;
+  font-size: 0.8rem;
+  background: var(--navy);
+  border: 1px solid var(--slate);
+  border-radius: 6px;
+  padding: 0 6px;
+}
+
+@media (max-width: 400px) {
+  button { height: 54px; font-size: 1.2rem; }
+  .result { font-size: 2.2rem; }
+}

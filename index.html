@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>المهمة 01 - آلة حاسبة تفاعلية</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header>
+    <h1>المهمة 01 - آلة حاسبة تفاعلية</h1>
+    <p>الأسبوع 08 — أساسيات JavaScript</p>
+  </header>
+
+  <main>
+    <section class="calculator" aria-label="آلة حاسبة">
+      <h2>آلة حاسبة بلغة JAVASCRIPT</h2>
+
+      <div class="display">
+        <div class="expression" id="expression"></div>
+        <div class="result" id="result" aria-live="polite">0</div>
+      </div>
+
+      <div class="keys" id="keys">
+        <button class="func" data-action="clear" aria-label="مسح الكل">C</button>
+        <button class="func" data-action="backspace" aria-label="حذف آخر رقم">⌫</button>
+        <button class="func" data-action="percent" aria-label="نسبة مئوية">%</button>
+        <button class="op" data-action="operator" data-value="/" aria-label="قسمة">÷</button>
+
+        <button data-action="digit" data-value="7">7</button>
+        <button data-action="digit" data-value="8">8</button>
+        <button data-action="digit" data-value="9">9</button>
+        <button class="op" data-action="operator" data-value="*" aria-label="ضرب">×</button>
+
+        <button data-action="digit" data-value="4">4</button>
+        <button data-action="digit" data-value="5">5</button>
+        <button data-action="digit" data-value="6">6</button>
+        <button class="op" data-action="operator" data-value="-" aria-label="طرح">−</button>
+
+        <button data-action="digit" data-value="1">1</button>
+        <button data-action="digit" data-value="2">2</button>
+        <button data-action="digit" data-value="3">3</button>
+        <button class="op" data-action="operator" data-value="+" aria-label="جمع">+</button>
+
+        <button class="zero" data-action="digit" data-value="0">0</button>
+        <button data-action="dot" aria-label="الفاصلة العشرية">.</button>
+        <button class="equals" data-action="equals" aria-label="احسب النتيجة">=</button>
+      </div>
+    </section>
+
+    <section class="shortcuts">
+      <h3>اختصارات لوحة المفاتيح</h3>
+      <p>
+        استخدم <kbd>0-9</kbd> لإدخال الأرقام، و
+        <kbd>/ * - +</kbd> للعمليات الحسابية، و
+        <kbd>Enter</kbd> أو <kbd>=</kbd> لحساب النتيجة، و
+        <kbd>Escape</kbd> للمسح، و
+        <kbd>Backspace</kbd> لحذف آخر رقم.
+      </p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
